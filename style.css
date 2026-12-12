@@ -1,0 +1,144 @@
+:root {
+  --bg: #fff0f6;
+  --card: #ffffff;
+  --ink: #4a1830;
+  --accent: #b8246a;
+  --soft: #f9b8d2;
+  --blush: #ffd9e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #2a0f1d;
+    --card: #3d172b;
+    --ink: #ffe4ef;
+    --accent: #ff8fc0;
+    --soft: #8c3a62;
+    --blush: #4d1a35;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: radial-gradient(circle at 12% 8%, var(--blush), transparent 36rem),
+              radial-gradient(circle at 90% 55%, var(--blush), transparent 32rem),
+              var(--bg);
+  color: var(--ink);
+  font: 16px/1.7 Nunito, sans-serif;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: "Playfair Display", serif; line-height: 1.2; }
+h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin-bottom: 16px; color: var(--accent); }
+h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  font-size: 2.1rem;
+  color: var(--accent);
+}
+h2 svg { width: 36px; height: 36px; }
+a { color: var(--accent); font-weight: 700; }
+
+/* Sticky menu */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background: var(--card);
+  border-bottom: 2px solid var(--soft);
+  box-shadow: 0 6px 18px rgba(184, 36, 106, 0.15);
+}
+nav a { padding: 6px 18px; border-radius: 30px; text-decoration: none; }
+nav a:hover, nav a:focus-visible { background: var(--soft); color: var(--ink); }
+
+/* Layout */
+header, section, footer {
+  position: relative;
+  max-width: 920px;
+  margin: auto;
+  padding: 48px 20px;
+}
+section, footer { scroll-margin-top: 110px; }
+header {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  align-items: center;
+  gap: 44px;
+}
+header > div:not(.photo) { position: relative; z-index: 1; flex: 1 1 320px; }
+#about > p { max-width: 65ch; margin: auto; text-align: center; font-size: 1.1rem; }
+
+/* Photo and flowers */
+.photo { position: relative; width: 260px; height: 310px; }
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #fff;
+  border: 8px solid var(--card);
+  border-radius: 130px 130px 24px 24px;
+  box-shadow: 0 0 0 4px var(--soft), 0 18px 40px rgba(184, 36, 106, 0.25);
+}
+.f { position: absolute; width: 80px; height: 80px; pointer-events: none; }
+.a { top: -22px; left: -30px; }
+.b { bottom: -28px; right: -26px; width: 110px; height: 110px; }
+.c { top: 8px; right: 8px; width: 55px; height: 55px; opacity: 0.8; }
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+article {
+  padding: 26px;
+  background: var(--card);
+  border: 2px solid var(--soft);
+  border-radius: 32px 10px;
+  box-shadow: 0 10px 28px rgba(184, 36, 106, 0.12);
+}
+article:hover { border-color: var(--accent); }
+.d { margin: 6px 0 10px; color: var(--accent); font-weight: 700; }
+ul { padding-left: 20px; }
+li::marker { content: "✿  "; color: var(--accent); }
+
+/* Skills */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 10px 20px;
+  background: var(--card);
+  border: 2px solid var(--soft);
+  border-radius: 30px;
+}
+.chips li::marker { content: ""; }
+
+footer { text-align: center; overflow-wrap: anywhere; }
+
+/* Falling petals */
+.petal {
+  position: fixed;
+  top: -30px;
+  z-index: 5;
+  color: var(--accent);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
